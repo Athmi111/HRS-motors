@@ -1,0 +1,71 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7fa;--card:#fff;--text:#2c3e50;--muted:#7f8c8d;
+  --border:#e0e6ed;--grad1:#667eea;--grad2:#764ba2;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Ubuntu,Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;padding:28px 0;box-shadow:4px 0 10px rgba(0,0,0,.08);position:sticky;top:0;align-self:flex-start;height:100vh}
+.logo{padding:0 24px 18px}
+.logo h1{font-size:22px;margin-bottom:4px}
+.logo p{opacity:.85;font-size:12px}
+.nav{list-style:none;margin-top:8px}
+.nav li{padding:12px 24px;opacity:.9;cursor:pointer;display:flex;gap:10px;align-items:center;border-left:4px solid transparent;transition:.2s}
+.nav li:hover,.nav li.active{background:rgba(255,255,255,.16);opacity:1;border-left-color:#fff}
+.main{flex:1;padding:28px 40px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.user{display:flex;gap:12px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;font-weight:700}
+
+.card{background:var(--card);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);padding:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.h3{font-size:18px;margin-bottom:14px}
+.stat h4{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.stat .val{font-size:28px;font-weight:800}
+.stat .delta{font-size:12px;color:#27ae60}
+.stat .delta.neg{color:#e74c3c}
+
+.toolbar{display:flex;gap:12px;justify-content:space-between;margin-bottom:16px}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px}
+.filters{display:flex;gap:8px}
+.select,.btn{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer}
+.btn.primary{border:none;background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;font-weight:700}
+.btn.secondary{background:#ecf0f1}
+.table{overflow:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+thead{background:#f8f9fa}
+th,td{padding:14px;border-top:1px solid var(--border);text-align:left;font-size:14px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f8f9fa}
+
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase}
+.s-new{background:#e3f2fd;color:#1976d2}
+.s-contacted{background:#fff3e0;color:#f57c00}
+.s-qualified{background:#e8f5e9;color:#388e3c}
+.s-not-interested{background:#ffebee;color:#c0392b}
+.s-converted{background:#f3e5f5;color:#7b1fa2}
+
+.p-high{color:#e74c3c;font-weight:700}
+.p-medium{color:#f39c12;font-weight:700}
+.p-low{color:#95a5a6;font-weight:700}
+
+.detail-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.detail-row{display:grid;grid-template-columns:160px 1fr;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.label{color:var(--muted);font-weight:700}
+.timeline{position:relative;padding-left:20px}
+.tl-item{border-left:2px solid var(--border);padding:0 0 14px 14px;margin-bottom:10px;position:relative}
+.tl-item:before{content:'';position:absolute;left:-6px;top:0;width:10px;height:10px;background:var(--grad1);border-radius:50%}
+.tl-date{font-size:12px;color:var(--muted);margin-bottom:4px}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form label{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.input, .select2, .textarea{padding:12px 14px;border:1px solid var(--border);border-radius:10px;width:100%;font:inherit}
+.textarea{min-height:100px;resize:vertical}
+
+.src-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.src-card{text-align:center;padding:16px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.src-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:#eef}

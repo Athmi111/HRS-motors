@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HSR Motors • Lead Details</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="details">
+<div class="layout">
+  <div class="sidebar">
+    <div class="logo"><h1>HSR Motors</h1><p>Lead Management System</p></div>
+    <ul class="nav">
+      <li onclick="location.href='dashboard.html'">📊 Dashboard</li>
+      <li onclick="location.href='leads.html'">📋 Lead Listing</li>
+      <li onclick="location.href='manage.html'">➕ Lead Management</li>
+    </ul>
+  </div>
+
+  <main class="main">
+    <div class="header">
+      <h2>Lead Details</h2>
+      <div class="user"><div><div style="font-weight:700">John Sales</div><div style="color:#7f8c8d;font-size:12px">Sales Team</div></div><div class="avatar">JS</div></div>
+    </div>
+
+    <button class="btn secondary" onclick="location.href='leads.html'" style="margin-bottom:14px">← Back to Leads</button>
+
+    <div id="nf" class="card" style="display:none">Lead not found.</div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="h3">Lead Information</div>
+          <div class="detail-row"><div class="label">Lead ID</div><div id="dId">-</div></div>
+          <div class="detail-row"><div class="label">Full Name</div><div id="dName">-</div></div>
+          <div class="detail-row"><div class="label">Email</div><div id="dEmail">-</div></div>
+          <div class="detail-row"><div class="label">Phone</div><div id="dPhone">-</div></div>
+          <div class="detail-row"><div class="label">Source</div><div id="dSource">-</div></div>
+          <div class="detail-row"><div class="label">Status</div><div id="dStatus">-</div></div>
+          <div class="detail-row"><div class="label">Priority</div><div id="dPriority">-</div></div>
+          <div class="detail-row"><div class="label">Assigned To</div><div id="dAssigned">-</div></div>
+          <div class="detail-row"><div class="label">Date Added</div><div id="dDate">-</div></div>
+          <div class="detail-row"><div class="label">Interest</div><div id="dInterest">-</div></div>
+          <div class="detail-row"><div class="label">Budget</div><div id="dBudget">-</div></div>
+        </div>
+
+        <div class="card">
+          <div class="h3">Notes</div>
+          <div id="dNotes" style="line-height:1.6">-</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="h3">Quick Actions</div>
+          <div style="display:grid;gap:8px">
+            <a id="callBtn" class="btn primary">📞 Call Lead</a>
+            <a id="emailBtn" class="btn primary">✉️ Send Email</a>
+            <button id="markQualified" class="btn" style="background:#27ae60;color:#fff">✓ Mark as Qualified</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h3">Activity Timeline</div>
+          <div id="timeline" class="timeline"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  // add dynamic links for call/email after details load
+  document.addEventListener("DOMContentLoaded", ()=>{
+    const p = new URLSearchParams(location.search);
+    const id = p.get("id");
+    const l = findLead(id);
+    const call = document.getElementById("callBtn");
+    const email = document.getElementById("emailBtn");
+    if(l && call) call.href = `tel:${l.phone?.replace(/\s/g,'')}`;
+    if(l && email) email.href = `mailto:${l.email}?subject=HSR%20Motors%20-%20Your%20Enquiry&body=Hi%20${encodeURIComponent(l.firstName)},`;
+  });
+</script>
+</body></html>

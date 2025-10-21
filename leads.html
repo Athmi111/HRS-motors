@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HSR Motors • Lead Listing</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="leads">
+<div class="layout">
+  <div class="sidebar">
+    <div class="logo"><h1>HSR Motors</h1><p>Lead Management System</p></div>
+    <ul class="nav">
+      <li onclick="location.href='dashboard.html'">📊 Dashboard</li>
+      <li class="active" onclick="location.href='leads.html'">📋 Lead Listing</li>
+      <li onclick="location.href='manage.html'">➕ Lead Management</li>
+    </ul>
+  </div>
+
+  <main class="main">
+    <div class="header">
+      <h2>Lead Listing</h2>
+      <div class="user"><div><div style="font-weight:700">John Sales</div><div style="color:#7f8c8d;font-size:12px">Sales Team</div></div><div class="avatar">JS</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><input id="searchInput" placeholder="Search name, email, phone..."></div>
+      <div class="filters">
+        <select id="statusFilter" class="select">
+          <option value="">All Status</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="qualified">Qualified</option>
+          <option value="not-interested">Not Interested</option>
+          <option value="converted">Converted</option>
+        </select>
+        <select id="sourceFilter" class="select">
+          <option value="">All Sources</option>
+          <option value="facebook">Facebook</option>
+          <option value="twitter">Twitter</option>
+          <option value="google">Google</option>
+          <option value="website">Website</option>
+          <option value="event">Event</option>
+          <option value="referral">Referral</option>
+        </select>
+        <button class="btn primary" onclick="location.href='manage.html'">+ Add New Lead</button>
+      </div>
+    </div>
+
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Lead ID</th><th>Name</th><th>Contact</th><th>Source</th><th>Status</th><th>Priority</th><th>Assigned To</th><th>Date Added</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

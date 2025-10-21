@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HSR Motors • Dashboard</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="layout">
+  <!-- sidebar -->
+  <div class="sidebar">
+    <div class="logo"><h1>HSR Motors</h1><p>Lead Management System</p></div>
+    <ul class="nav">
+      <li class="active" onclick="location.href='dashboard.html'">📊 Dashboard</li>
+      <li onclick="location.href='leads.html'">📋 Lead Listing</li>
+      <li onclick="location.href='manage.html'">➕ Lead Management</li>
+    </ul>
+  </div>
+
+  <main class="main">
+    <div class="header">
+      <h2>Dashboard</h2>
+      <div class="user"><div><div style="font-weight:700">John Sales</div><div style="color:#7f8c8d;font-size:12px">Sales Team</div></div><div class="avatar">JS</div></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card stat"><h4>Total Leads</h4><div class="val" id="sTotal">-</div><div class="delta">↑ snapshot</div></div>
+      <div class="card stat"><h4>New Leads</h4><div class="val" id="sNew">-</div><div class="delta">↑ snapshot</div></div>
+      <div class="card stat"><h4>Qualified</h4><div class="val" id="sQual">-</div><div class="delta">↑ snapshot</div></div>
+      <div class="card stat"><h4>Converted</h4><div class="val" id="sConv">-</div><div class="delta neg">↓ snapshot</div></div>
+    </div>
+
+    <div class="grid-2-1" style="margin-top:16px">
+      <div class="card"><div class="h3">Leads Over Time</div><canvas id="leadsChart" height="220"></canvas></div>
+      <div class="card"><div class="h3">Status Distribution</div><canvas id="statusChart" height="220"></canvas></div>
+    </div>
+
+    <div class="grid-4" style="margin-top:16px">
+      <div class="card src-card"><div class="src-icon">📘</div><div>Facebook</div><div style="font-weight:800" id="src-facebook"></div></div>
+      <div class="card src-card"><div class="src-icon">🐦</div><div>Twitter</div><div style="font-weight:800" id="src-twitter"></div></div>
+      <div class="card src-card"><div class="src-icon">🔍</div><div>Google Ads</div><div style="font-weight:800" id="src-google"></div></div>
+      <div class="card src-card"><div class="src-icon">🌐</div><div>Website</div><div style="font-weight:800" id="src-website"></div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="h3">Recent Activity</div>
+      <div id="recent" class="timeline"></div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  // fill source counts + recent activity
+  const leads = readLeads();
+  const srcCounts = {facebook:0,twitter:0,google:0,website:0,event:0,referral:0};
+  leads.forEach(l=>{ if(srcCounts[l.source] !== undefined) srcCounts[l.source]++; });
+  (id=>{const el=document.getElementById(id); if(el) el.textContent=srcCounts[id.split('-')[1]]||0;})("src-facebook");
+  (id=>{const el=document.getElementById(id); if(el) el.textContent=srcCounts["twitter"]||0;})("src-twitter");
+  (id=>{const el=document.getElementById(id); if(el) el.textContent=srcCounts["google"]||0;})("src-google");
+  (id=>{const el=document.getElementById(id); if(el) el.textContent=srcCounts["website"]||0;})("src-website");
+
+  const recent = document.getElementById("recent");
+  if(recent){
+    const allActs = leads.flatMap(l => (l.activity||[]).map(a=>({id:l.id, ...a})))
+      .sort((a,b)=>new Date(b.ts)-new Date(a.ts))
+      .slice(0,6);
+    recent.innerHTML = allActs.map(a=>`
+      <div class="tl-item">
+        <div class="tl-date">${fmtDate(a.ts)}</div>
+        <div>${a.text} <small style="color:#7f8c8d">(${a.id})</small></div>
+      </div>
+    `).join("");
+  }
+</script>
+</body></html>
